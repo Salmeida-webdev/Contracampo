@@ -1,6 +1,6 @@
-# Compatibility aliases for client chunks referenced by the current Cloudflare-rendered HTML.
-/_next/static/chunks/index-BuUxxiB3.js /_next/static/chunks/index-bs5_ifex.js 200
-/_next/static/chunks/contracampo-app-DjrL_esH.js /_next/static/chunks/contracampo-app-dp6n13pa.js 200
-/_next/static/chunks/layout-segment-context-DsyrPZ5f.js /_next/static/chunks/layout-segment-context-d9mnrs_n.js 200
+# Force aliases so Next's virtual asset routing cannot shadow the published chunks.
+/_next/static/chunks/index-BuUxxiB3.js /_next/static/chunks/index-bs5_ifex.js 200!
+/_next/static/chunks/contracampo-app-DjrL_esH.js /_next/static/chunks/contracampo-app-dp6n13pa.js 200!
+/_next/static/chunks/layout-segment-context-DsyrPZ5f.js /_next/static/chunks/layout-segment-context-d9mnrs_n.js 200!
 
 /* https://contracampo.syntra-b2b.workers.dev/:splat 200
