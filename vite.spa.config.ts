@@ -1,0 +1,13 @@
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  root: "spa",
+  publicDir: "../public",
+  plugins: [react()],
+  build: {
+    outDir: "../dist/spa",
+    emptyOutDir: true,
+    assetsDir: "assets",
+  },
+});

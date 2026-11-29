@@ -29,9 +29,10 @@ Use somente os dados demonstrativos. Não inclua senhas pessoais, informações 
 ## Arquitetura
 
 - Next.js compatível via vinext/Vite, React e TypeScript.
-- Cloudflare Worker hospeda renderização e API; Cloudflare D1 armazena os dados.
-- Netlify publica a URL de apresentação e encaminha as requisições para o Worker através de proxy reverso de mesma origem.
-- O Worker aplica cabeçalhos de segurança e CSP com nonce por resposta e `strict-dynamic`. Todos os scripts HTML recebem o nonce antes da resposta chegar ao navegador.
+- A URL da Netlify publica uma aplicação React compilada como SPA; HTML, interface e chunks são gerados juntos no mesmo build.
+- Cloudflare Worker recebe somente as rotas `/api/*`; Cloudflare D1 armazena os dados.
+- Netlify encaminha `/api/*` ao Worker e entrega as demais rotas pelo `index.html`, mantendo chamadas de mesma origem no navegador.
+- A aplicação estática usa CSP por cabeçalhos da Netlify. O Worker mantém cabeçalhos de segurança nas respostas da API.
 - Sessões usam cookie `HttpOnly`, `SameSite=Lax`, token aleatório e hash persistido em D1; senhas demonstrativas usam PBKDF2.
 
 ## Desenvolvimento local
@@ -50,6 +51,13 @@ O Vite/Cloudflare executa o Worker localmente. Para criar a compilação:
 npm run build
 ```
 
+O build de produção do front-end, usado pela Netlify, pode ser validado separadamente:
+
+```sh
+npm run build:spa
+npm run preview:spa
+```
+
 A configuração do Worker está em `wrangler.jsonc`. O banco local pode ser criado com:
 
 ```sh
@@ -65,7 +73,8 @@ Para preparar uma conta Cloudflare própria, crie um D1 e substitua o identifica
 - `db/schema.ts`: modelo relacional D1.
 - `drizzle/`: migrações SQL.
 - `lib/server.ts`: autenticação demonstrativa e regras de negócio.
-- `worker/index.ts`: cabeçalhos de segurança, CSP nonce e aplicação SSR.
-- `netlify-proxy/`: arquivo estático e regra de proxy para a URL Netlify.
+- `worker/index.ts`: cabeçalhos de segurança para a API no Cloudflare Worker.
+- `spa/`: ponto de entrada da aplicação SPA publicada pela Netlify.
+- `vite.spa.config.ts` e `scripts/prepare-netlify-spa.mjs`: build estático, proxy da API e cabeçalhos da Netlify.
 
 Os dados de demonstração são criados sob demanda no primeiro acesso. O aplicativo não integra monitoramento, MDM ou mensageria externa.

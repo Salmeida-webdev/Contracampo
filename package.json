@@ -8,7 +8,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:spa": "vite build --config vite.spa.config.ts",
     "preview": "vite preview --host 127.0.0.1",
+    "preview:spa": "vite preview --config vite.spa.config.ts --host 127.0.0.1",
     "deploy:worker": "npm run build && wrangler deploy --config dist/server/wrangler.json",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"

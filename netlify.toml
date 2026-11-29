@@ -1,6 +1,6 @@
 [build]
-  command = "npm run build && node scripts/prepare-netlify-assets.mjs"
-  publish = "dist/client"
+  command = "npm run build:spa && node scripts/prepare-netlify-spa.mjs"
+  publish = "dist/spa"
 
 [build.environment]
   NODE_VERSION = "22"
