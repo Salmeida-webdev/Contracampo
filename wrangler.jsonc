@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "contracampo",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": { "SITE_ORIGIN": "https://contracampo.netlify.app" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "contracampo",
+    "database_id": "6a9f3a64-d044-42bc-80ae-c13d19ef4213"
+  }],
+  "observability": { "enabled": true }
+}
