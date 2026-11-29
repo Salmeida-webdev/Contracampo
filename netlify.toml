@@ -1,7 +1,8 @@
 [build]
-  command = "npm run build && cp netlify-proxy/_redirects dist/client/_redirects"
+  command = "npm run build && node scripts/prepare-netlify-assets.mjs"
   publish = "dist/client"
 
 [build.environment]
   NODE_VERSION = "22"
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
